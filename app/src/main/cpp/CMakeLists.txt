@@ -6,6 +6,7 @@ add_library(
     nnapi_devices
     SHARED
     nnapi_devices.cpp
+    nnapi_inference.cpp
 )
 
 find_library(
