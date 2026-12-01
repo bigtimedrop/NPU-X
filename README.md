@@ -64,6 +64,11 @@ The v0.3.0 LiteRT-LM screen provides CPU and GPU experiments. Qualcomm NPU
 support remains a separate compatibility task because it requires a matching
 runtime and a model prepared for the target SoC.
 
+The current LiteRT-LM screen has no NPU backend option. CPU/GPU selection there
+does not test Hexagon/HTP. The separate NNAPI diagnostic can still request the
+reported Qualcomm NNAPI device, but that result is not proof that LiteRT-LM
+uses the NPU.
+
 ## Development environment
 
 The project is currently built directly on Android using Termux.
@@ -171,7 +176,8 @@ the APK.
    backend. Check the model card for its runtime and hardware requirements.
 2. Build and install the APK using the commands above.
 3. Open **Abrir teste de LLM local (LiteRT-LM)**, select the model file, choose
-   CPU or GPU, and initialize the runtime.
+   CPU or GPU, and initialize the runtime. This screen does not provide an NPU
+   option.
 4. Send a short prompt and record the selected backend, model, device, and
    result. Initialization and generation run off the UI thread.
 
@@ -181,6 +187,26 @@ and the app copy. The LiteRT-LM NPU option is not enabled in this phase: the
 official sample currently lists newer Snapdragon chipsets and requires a
 SoC-matched model and native runtime libraries. The NNAPI `qti-default` test
 remains available on the POCO as a separate diagnostic.
+
+### Next phase: controlled backend evaluation
+
+1. Establish a repeatable CPU baseline: fixed model, prompt set, warm-up,
+   generation duration, output length, and device temperature/power context.
+2. Run the same workload on GPU and compare latency, tokens per second,
+   failures, memory use, and thermal behavior with the CPU baseline.
+3. Export each run as structured results with device, Android, runtime, model,
+   backend requested, and backend confirmation where available.
+4. Only after isolated runs are stable, evaluate parallel runs. Compare two
+   independent engines (CPU+GPU) against sequential runs, with bounded model
+   loading and a stop/cancel path. Track total throughput and per-request
+   latency separately because shared memory, GPU contention, and heat can
+   make simultaneous runs slower or less representative.
+
+Parallel evaluation is feasible as an experiment, but sequential measurements
+should provide the initial baseline. Before adding concurrent engines, confirm
+that LiteRT-LM supports concurrent independent engines on the target device.
+Do not attribute an NPU result to this screen until it offers an explicit NPU
+backend and the hardware execution is independently confirmed.
 
 ## Git
 

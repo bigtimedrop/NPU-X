@@ -50,7 +50,7 @@ class LocalLlmActivity : Activity() {
             textSize = 22f
         })
         page.addView(TextView(this).apply {
-            text = "Teste LLM local em CPU ou GPU. O modelo não vem no APK; selecione um arquivo .litertlm compatível."
+            text = "Teste LLM local em CPU ou GPU. Esta tela ainda não oferece execução em NPU. O modelo não vem no APK; selecione um arquivo .litertlm compatível."
             textSize = 15f
             setPadding(0, dp(8), 0, dp(12))
         })
