@@ -46,11 +46,11 @@ class LocalLlmActivity : Activity() {
         }
 
         page.addView(TextView(this).apply {
-            text = "NPU-X 0.3.0 — LiteRT-LM"
+            text = "NPU-X — Execução de modelo"
             textSize = 22f
         })
         page.addView(TextView(this).apply {
-            text = "Teste LLM local em CPU ou GPU. Esta tela ainda não oferece execução em NPU. O modelo não vem no APK; selecione um arquivo .litertlm compatível."
+            text = "Carregue um modelo .litertlm e execute-o localmente em CPU ou GPU. A NPU não é uma opção nesta tela."
             textSize = 15f
             setPadding(0, dp(8), 0, dp(12))
         })

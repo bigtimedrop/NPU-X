@@ -10,6 +10,17 @@ Hexagon/HTP rather than falling back to the CPU or GPU.
 
 ## Current status
 
+### v1.0 — Local AI assistant interface
+
+The application now opens on an assistant interface with device status,
+conversation guidance, and direct tools for local model execution and NNAPI
+diagnostics. The model execution screen remains the place to select a
+`.litertlm` file and run it on CPU or GPU.
+
+The v1.0 assistant routes requests for model execution, device status, and
+NNAPI diagnostics to the corresponding in-app tools. It does not claim to be
+a model-backed chat until a local model has been selected and initialized.
+
 ### v0.1 --- Initial working APK
 
 The first version successfully builds directly on the target POCO X5 Pro
@@ -207,6 +218,18 @@ should provide the initial baseline. Before adding concurrent engines, confirm
 that LiteRT-LM supports concurrent independent engines on the target device.
 Do not attribute an NPU result to this screen until it offers an explicit NPU
 backend and the hardware execution is independently confirmed.
+
+### v1.0 follow-up plan
+
+1. Persist the selected model and execution settings between launches.
+2. Add execution metrics to the model screen: startup time, first-token
+   latency, generation duration, and tokens per second when available.
+3. Make assistant tools report structured results that can be copied or
+   exported for CPU/GPU comparisons.
+4. Add a benchmark queue for sequential CPU and GPU runs before testing
+   concurrent engines.
+5. Investigate an explicit Qualcomm-compatible NPU runtime separately from
+   LiteRT-LM CPU/GPU execution.
 
 ## Git
 
