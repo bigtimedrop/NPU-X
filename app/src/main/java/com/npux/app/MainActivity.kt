@@ -61,7 +61,7 @@ class MainActivity : Activity() {
             setTypeface(typeface, Typeface.BOLD)
         })
         page.addView(TextView(this).apply {
-            text = "Assistente de IA local · v1.0"
+            text = "Assistente de IA local · v0.3.1"
             textSize = 15f
             setTextColor(Color.rgb(165, 180, 210))
             setPadding(0, dp(2), 0, dp(16))

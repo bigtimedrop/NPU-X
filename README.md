@@ -10,14 +10,14 @@ Hexagon/HTP rather than falling back to the CPU or GPU.
 
 ## Current status
 
-### v1.0 — Local AI assistant interface
+### v0.3.1 — Interface de assistente local
 
 The application now opens on an assistant interface with device status,
 conversation guidance, and direct tools for local model execution and NNAPI
 diagnostics. The model execution screen remains the place to select a
 `.litertlm` file and run it on CPU or GPU.
 
-The v1.0 assistant routes requests for model execution, device status, and
+The v0.3.1 assistant routes requests for model execution, device status, and
 NNAPI diagnostics to the corresponding in-app tools. It does not claim to be
 a model-backed chat until a local model has been selected and initialized.
 
@@ -219,7 +219,7 @@ that LiteRT-LM supports concurrent independent engines on the target device.
 Do not attribute an NPU result to this screen until it offers an explicit NPU
 backend and the hardware execution is independently confirmed.
 
-### v1.0 follow-up plan
+### Próximas etapas da linha v0.3
 
 1. Persist the selected model and execution settings between launches.
 2. Add execution metrics to the model screen: startup time, first-token
