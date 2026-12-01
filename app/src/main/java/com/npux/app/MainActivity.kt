@@ -13,6 +13,7 @@ data class NnapiDevice(
     val type: Int,
     val version: String,
     val featureLevel: Int,
+    val nnapiIndex: Int,
 ) {
     fun getTypeName(): String = when (type) {
         1 -> "UNKNOWN"
@@ -125,7 +126,7 @@ class MainActivity : Activity() {
 
         text.text = """
             $header
-             NPU inference: $initialStatus
+             NNAPI inference: $initialStatus
 
             NNAPI ACCELERATORS:
             $initialNnapiText
@@ -140,8 +141,8 @@ class MainActivity : Activity() {
                 val reportText = try {
                     val devices = getNnapiDevices()
                     if (devices.isNotEmpty()) {
-                        devices.mapIndexed { idx, dev ->
-                            val inferenceReport = runNnapiInference(idx)
+                        devices.map { dev ->
+                            val inferenceReport = runNnapiInference(dev.nnapiIndex)
                             " • ${dev.name}\n" +
                             "   Type: ${dev.getTypeName()}\n" +
                             "   Version: ${dev.version}\n" +
@@ -156,9 +157,14 @@ class MainActivity : Activity() {
                 }
 
                 runOnUiThread {
+                    val inferenceStatus = if (reportText == "  No NNAPI devices reported") {
+                        "NOT TESTED"
+                    } else {
+                        "ATTEMPTED (see per-device results)"
+                    }
                     text.text = """
                         $header
-                         NPU inference: TESTED
+                         NNAPI inference: $inferenceStatus
 
                         NNAPI ACCELERATORS:
                         $reportText

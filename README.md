@@ -132,6 +132,30 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 The `-r` option reinstalls the application while preserving its existing
 application data.
 
+## Validating NNAPI inference
+
+The current diagnostic builds a small Fully Connected model, requests
+compilation for each enumerated NNAPI device, runs one inference, and checks
+that the output is approximately `[5.1, 10.2]`. The app reports the stage and
+NNAPI status code when model creation, compilation, or execution fails.
+
+Interpret the per-device result as follows:
+
+- `PASSED`: inference returned the expected values on the requested NNAPI
+  device.
+- `DIVERGENT`: inference completed, but the output did not match the expected
+  values.
+- `UNSUPPORTED`: the device does not support the model operation.
+- `NNAPI ERROR: <stage> | code=<n>`: the named NNAPI call failed; use the stage
+  and status code to localize the failure.
+
+Device enumeration and a successful build alone do not establish which
+physical processor executed an operation. To investigate Qualcomm HTP/NPU
+execution, record the NNAPI device name and type alongside the device model,
+Android version, and per-device result. Treat a successful result as evidence
+for that NNAPI target, and corroborate the underlying backend with device or
+vendor runtime diagnostics before claiming HTP execution.
+
 ## Git
 
 Generated build files and APKs are ignored by Git.
