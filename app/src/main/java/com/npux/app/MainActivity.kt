@@ -4,6 +4,8 @@ import android.app.Activity
 import android.os.Bundle
 import android.widget.ScrollView
 import android.widget.TextView
+import android.widget.Button
+import android.widget.LinearLayout
 import android.content.pm.PackageManager
 import android.os.Build
 import java.io.File
@@ -56,8 +58,18 @@ class MainActivity : Activity() {
         val hasOpenCL = openCLPaths.any { File(it).exists() }
 
         val scrollView = ScrollView(this)
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+        }
         val text = TextView(this)
-        scrollView.addView(text)
+        content.addView(Button(this).apply {
+            this.text = "Abrir teste de LLM local (LiteRT-LM)"
+            setOnClickListener {
+                startActivity(android.content.Intent(this@MainActivity, LocalLlmActivity::class.java))
+            }
+        })
+        content.addView(text)
+        scrollView.addView(content)
 
         val qnnPaths = arrayOf(
             "/vendor/lib64/libQnnHtpStub.so",

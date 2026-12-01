@@ -44,13 +44,13 @@ Android AI capability detection
         ↓
 NNAPI / Qualcomm runtime investigation
         ↓
-HTP/NPU backend detection
+NNAPI inference validation
         ↓
-Small neural-network inference
+LiteRT-LM local inference (CPU/GPU)
         ↓
-Verify actual NPU execution
+Qualcomm NPU model/runtime compatibility
         ↓
-Small local LLM
+Small local LLM on a supported NPU
         ↓
 Local chatbot
 ```
@@ -58,6 +58,11 @@ Local chatbot
 The most important milestone is not simply detecting Qualcomm libraries
 or reporting that an NPU exists. The goal is to perform an actual
 inference and establish which hardware/backend executed it.
+
+The current target phone is a POCO X5 Pro 5G with Snapdragon 778G (SM7325).
+The v0.3.0 LiteRT-LM screen provides CPU and GPU experiments. Qualcomm NPU
+support remains a separate compatibility task because it requires a matching
+runtime and a model prepared for the target SoC.
 
 ## Development environment
 
@@ -155,6 +160,27 @@ execution, record the NNAPI device name and type alongside the device model,
 Android version, and per-device result. Treat a successful result as evidence
 for that NNAPI target, and corroborate the underlying backend with device or
 vendor runtime diagnostics before claiming HTP execution.
+
+## v0.3.0: LiteRT-LM local model test
+
+The app now has a separate LiteRT-LM 0.18.1 screen for trying a local
+`.litertlm` model through CPU or GPU. The model is intentionally kept outside
+the APK.
+
+1. Obtain a `.litertlm` model compatible with LiteRT-LM 0.18.1 and the chosen
+   backend. Check the model card for its runtime and hardware requirements.
+2. Build and install the APK using the commands above.
+3. Open **Abrir teste de LLM local (LiteRT-LM)**, select the model file, choose
+   CPU or GPU, and initialize the runtime.
+4. Send a short prompt and record the selected backend, model, device, and
+   result. Initialization and generation run off the UI thread.
+
+The selected model is copied to the app's private storage because LiteRT-LM
+accepts a filesystem path. Allow enough free space for both the original model
+and the app copy. The LiteRT-LM NPU option is not enabled in this phase: the
+official sample currently lists newer Snapdragon chipsets and requires a
+SoC-matched model and native runtime libraries. The NNAPI `qti-default` test
+remains available on the POCO as a separate diagnostic.
 
 ## Git
 
